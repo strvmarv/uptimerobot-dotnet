@@ -9,3 +9,7 @@ updates:
     directory: "/" # Location of package manifests
     schedule:
       interval: monthly
+    # Use a conventional-commit prefix so release-please picks up dependency
+    # updates and opens a release PR (plain "Bump ..." titles are ignored).
+    commit-message:
+      prefix: "fix(deps)"
