@@ -53,3 +53,16 @@ updates:
     ignore:
       - dependency-name: "Microsoft.Extensions.Logging.Abstractions"
       - dependency-name: "System.Text.Json"
+
+  # GitHub Actions: keeps the SHA-pinned release-please-action (and the other
+  # actions) current. ci(deps) is non-releasing.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: weekly
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+    commit-message:
+      prefix: "ci(deps)"
