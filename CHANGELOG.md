@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.3.4](https://github.com/strvmarv/uptimerobot-dotnet/compare/UptimeRobotDotnet-v2.3.3...UptimeRobotDotnet-v2.3.4) (2026-12-16)
+
+
+### Bug Fixes
+
+* **deps:** Bump the src-dependencies group with 1 update ([a997004](https://github.com/strvmarv/uptimerobot-dotnet/commit/a9970046261461c33e237415caccf58896231d88))
+* **deps:** Bump the src-dependencies group with 1 update ([d7e0691](https://github.com/strvmarv/uptimerobot-dotnet/commit/d7e0691bc3e29af23a3868b16f17ec76c56e8d53))
+
 ## [2.3.3](https://github.com/strvmarv/uptimerobot-dotnet/compare/UptimeRobotDotnet-v2.3.2...UptimeRobotDotnet-v2.3.3) (2026-12-16)
 
 
