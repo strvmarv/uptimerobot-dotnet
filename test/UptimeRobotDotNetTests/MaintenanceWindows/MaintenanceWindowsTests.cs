@@ -88,7 +88,7 @@ namespace UptimeRobotDotNetTests.MaintenanceWindows
         }
 
         [Test]
-        public void GetMaintenanceWindowNotFound()
+        public async Task GetMaintenanceWindowNotFound()
         {
             var mockParameters = new MaintenanceWindowSearchParameters { Mwindows = TestId.ToString() };
 
@@ -100,7 +100,7 @@ namespace UptimeRobotDotNetTests.MaintenanceWindows
 
             var client = UptimeRobotClientFactory.Create(Server.CreateClient(), TestApiKey);
 
-            Assert.ThrowsAsync<UptimeRobotException>(() => client.GetMaintenanceWindowAsync(mockParameters));
+            await Assert.ThrowsAsync<UptimeRobotException>(() => client.GetMaintenanceWindowAsync(mockParameters));
         }
 
         [Test]
@@ -135,7 +135,7 @@ namespace UptimeRobotDotNetTests.MaintenanceWindows
         }
 
         [Test]
-        public void CreateMaintenanceWindowWithMissingFriendlyName()
+        public async Task CreateMaintenanceWindowWithMissingFriendlyName()
         {
             var mockParameters = new MaintenanceWindowCreateParameters
             {
@@ -147,7 +147,7 @@ namespace UptimeRobotDotNetTests.MaintenanceWindows
 
             var client = UptimeRobotClientFactory.Create(Server.CreateClient(), TestApiKey);
 
-            Assert.ThrowsAsync<UptimeRobotValidationException>(() => client.CreateMaintenanceWindowAsync(mockParameters));
+            await Assert.ThrowsAsync<UptimeRobotValidationException>(() => client.CreateMaintenanceWindowAsync(mockParameters));
         }
 
         [Test]
@@ -201,7 +201,7 @@ namespace UptimeRobotDotNetTests.MaintenanceWindows
         }
 
         [Test]
-        public void DeleteMaintenanceWindowNotFound()
+        public async Task DeleteMaintenanceWindowNotFound()
         {
             var mockParameters = new MaintenanceWindowDeleteParameters { Id = TestId };
 
@@ -214,7 +214,7 @@ namespace UptimeRobotDotNetTests.MaintenanceWindows
 
             var client = UptimeRobotClientFactory.Create(Server.CreateClient(), TestApiKey);
 
-            Assert.ThrowsAsync<UptimeRobotException>(() => client.DeleteMaintenanceWindowAsync(mockParameters));
+            await Assert.ThrowsAsync<UptimeRobotException>(() => client.DeleteMaintenanceWindowAsync(mockParameters));
         }
 
         [Test]

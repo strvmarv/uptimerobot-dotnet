@@ -99,7 +99,7 @@ namespace UptimeRobotDotNetTests.StatusPages
         }
 
         [Test]
-        public void GetStatusPageNotFound()
+        public async Task GetStatusPageNotFound()
         {
             var mockParameters = new StatusPageSearchParameters { Psps = TestId.ToString() };
 
@@ -111,7 +111,7 @@ namespace UptimeRobotDotNetTests.StatusPages
 
             var client = UptimeRobotClientFactory.Create(Server.CreateClient(), TestApiKey);
 
-            Assert.ThrowsAsync<UptimeRobotException>(() => client.GetStatusPageAsync(mockParameters));
+            await Assert.ThrowsAsync<UptimeRobotException>(() => client.GetStatusPageAsync(mockParameters));
         }
 
         [Test]
@@ -146,7 +146,7 @@ namespace UptimeRobotDotNetTests.StatusPages
         }
 
         [Test]
-        public void CreateStatusPageWithInvalidParameters()
+        public async Task CreateStatusPageWithInvalidParameters()
         {
             var mockParameters = new StatusPageCreateParameters
             {
@@ -156,7 +156,7 @@ namespace UptimeRobotDotNetTests.StatusPages
 
             var client = UptimeRobotClientFactory.Create(Server.CreateClient(), TestApiKey);
 
-            Assert.ThrowsAsync<UptimeRobotValidationException>(() => client.CreateStatusPageAsync(mockParameters));
+            await Assert.ThrowsAsync<UptimeRobotValidationException>(() => client.CreateStatusPageAsync(mockParameters));
         }
 
         [Test]
@@ -210,7 +210,7 @@ namespace UptimeRobotDotNetTests.StatusPages
         }
 
         [Test]
-        public void DeleteStatusPageNotFound()
+        public async Task DeleteStatusPageNotFound()
         {
             var mockParameters = new StatusPageDeleteParameters { Id = TestId };
 
@@ -223,7 +223,7 @@ namespace UptimeRobotDotNetTests.StatusPages
 
             var client = UptimeRobotClientFactory.Create(Server.CreateClient(), TestApiKey);
 
-            Assert.ThrowsAsync<UptimeRobotException>(() => client.DeleteStatusPageAsync(mockParameters));
+            await Assert.ThrowsAsync<UptimeRobotException>(() => client.DeleteStatusPageAsync(mockParameters));
         }
 
         [Test]

@@ -88,7 +88,7 @@ namespace UptimeRobotDotNetTests.AlertContacts
         }
 
         [Test]
-        public void GetAlertContactNotFound()
+        public async Task GetAlertContactNotFound()
         {
             var mockParameters = new AlertContactSearchParameters { AlertContacts = TestId };
 
@@ -100,7 +100,7 @@ namespace UptimeRobotDotNetTests.AlertContacts
 
             var client = UptimeRobotClientFactory.Create(Server.CreateClient(), TestApiKey);
 
-            Assert.ThrowsAsync<UptimeRobotException>(() => client.GetAlertContactAsync(mockParameters));
+            await Assert.ThrowsAsync<UptimeRobotException>(() => client.GetAlertContactAsync(mockParameters));
         }
 
         [Test]
@@ -134,7 +134,7 @@ namespace UptimeRobotDotNetTests.AlertContacts
         }
 
         [Test]
-        public void CreateAlertContactWithInvalidParameters()
+        public async Task CreateAlertContactWithInvalidParameters()
         {
             var mockParameters = new AlertContactCreateParameters
             {
@@ -145,7 +145,7 @@ namespace UptimeRobotDotNetTests.AlertContacts
 
             var client = UptimeRobotClientFactory.Create(Server.CreateClient(), TestApiKey);
 
-            Assert.ThrowsAsync<UptimeRobotValidationException>(() => client.CreateAlertContactAsync(mockParameters));
+            await Assert.ThrowsAsync<UptimeRobotValidationException>(() => client.CreateAlertContactAsync(mockParameters));
         }
 
         [Test]
@@ -198,7 +198,7 @@ namespace UptimeRobotDotNetTests.AlertContacts
         }
 
         [Test]
-        public void DeleteAlertContactNotFound()
+        public async Task DeleteAlertContactNotFound()
         {
             var mockParameters = new AlertContactDeleteParameters { Id = TestId };
 
@@ -211,7 +211,7 @@ namespace UptimeRobotDotNetTests.AlertContacts
 
             var client = UptimeRobotClientFactory.Create(Server.CreateClient(), TestApiKey);
 
-            Assert.ThrowsAsync<UptimeRobotException>(() => client.DeleteAlertContactAsync(mockParameters));
+            await Assert.ThrowsAsync<UptimeRobotException>(() => client.DeleteAlertContactAsync(mockParameters));
         }
 
         [Test]
