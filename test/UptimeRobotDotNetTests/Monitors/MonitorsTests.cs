@@ -87,7 +87,7 @@ namespace UptimeRobotDotNetTests.Monitors
         }
 
         [Test]
-        public void GetMonitorNotFound()
+        public async Task GetMonitorNotFound()
         {
             var mockParameters = new MonitorSearchParameters { Monitors = TestId.ToString() };
 
@@ -99,7 +99,7 @@ namespace UptimeRobotDotNetTests.Monitors
 
             var client = UptimeRobotClientFactory.Create(Server.CreateClient(), TestApiKey);
 
-            Assert.ThrowsAsync<UptimeRobotException>(() => client.GetMonitorAsync(mockParameters));
+            await Assert.ThrowsAsync<UptimeRobotException>(() => client.GetMonitorAsync(mockParameters));
         }
 
         [Test]
@@ -133,7 +133,7 @@ namespace UptimeRobotDotNetTests.Monitors
         }
 
         [Test]
-        public void CreateMonitorNotFound()
+        public async Task CreateMonitorNotFound()
         {
             var mockParameters = new MonitorCreateParameters
             {
@@ -149,7 +149,7 @@ namespace UptimeRobotDotNetTests.Monitors
                     .WithNotFound());
 
             var client = UptimeRobotClientFactory.Create(Server.CreateClient(), TestApiKey);
-            Assert.ThrowsAsync<UptimeRobotException>(() => client.CreateMonitorAsync(mockParameters));
+            await Assert.ThrowsAsync<UptimeRobotException>(() => client.CreateMonitorAsync(mockParameters));
         }
 
         [Test]
@@ -173,7 +173,7 @@ namespace UptimeRobotDotNetTests.Monitors
         }
 
         [Test]
-        public void DeleteMonitorNotFound()
+        public async Task DeleteMonitorNotFound()
         {
             var mockParameters = new MonitorDeleteParameters { Id = TestId };
 
@@ -185,7 +185,7 @@ namespace UptimeRobotDotNetTests.Monitors
                     .WithNotFound());
 
             var client = UptimeRobotClientFactory.Create(Server.CreateClient(), TestApiKey);
-            Assert.ThrowsAsync<UptimeRobotException>(() => client.DeleteMonitorAsync(mockParameters));
+            await Assert.ThrowsAsync<UptimeRobotException>(() => client.DeleteMonitorAsync(mockParameters));
         }
 
         [Test]
@@ -209,7 +209,7 @@ namespace UptimeRobotDotNetTests.Monitors
         }
 
         [Test]
-        public void UpdateMonitorNotFound()
+        public async Task UpdateMonitorNotFound()
         {
             var mockParameters = new MonitorUpdateParameters { Id = TestId };
 
@@ -222,7 +222,7 @@ namespace UptimeRobotDotNetTests.Monitors
 
             var client = UptimeRobotClientFactory.Create(Server.CreateClient(), TestApiKey);
 
-            Assert.ThrowsAsync<UptimeRobotException>(() => client.UpdateMonitorAsync(mockParameters));
+            await Assert.ThrowsAsync<UptimeRobotException>(() => client.UpdateMonitorAsync(mockParameters));
         }
 
         [Test]
