@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.3.3](https://github.com/strvmarv/uptimerobot-dotnet/compare/UptimeRobotDotnet-v2.3.2...UptimeRobotDotnet-v2.3.3) (2026-12-16)
+
+
+### Bug Fixes
+
+* **deps:** update System.Text.Json and Logging.Abstractions ([2bb9d7f](https://github.com/strvmarv/uptimerobot-dotnet/commit/2bb9d7f8270725add339ccbf480d14148da509cb))
+* **deps:** update System.Text.Json to 10.0.16 and Microsoft.Extensions.Logging.Abstractions to 11.0.0 (net10.0) ([7444c09](https://github.com/strvmarv/uptimerobot-dotnet/commit/7444c09475f7066c93364792fe855e730090f6b0))
+
 ## [2.3.2](https://github.com/strvmarv/uptimerobot-dotnet/compare/UptimeRobotDotnet-v2.3.1...UptimeRobotDotnet-v2.3.2) (2026-11-18)
 
 
