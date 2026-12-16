@@ -16,8 +16,9 @@
 # System.Diagnostics.Metrics.InstrumentAdvice).
 #
 # The test project references src, so Dependabot also edits the src csproj when
-# it processes /test; the same ignore rule is applied there to keep the test
-# group test-only.
+# it processes /test. Those two packages are ignored entirely in the test entry
+# to keep the test group test-only (a src change under chore(deps) would not
+# trigger a release).
 
 version: 2
 updates:
@@ -47,8 +48,8 @@ updates:
           - "*"
     commit-message:
       prefix: "chore(deps)"
+    # Not direct test dependencies: they are only reached through the src
+    # project reference, so ignore them entirely here (the src entry owns them).
     ignore:
       - dependency-name: "Microsoft.Extensions.Logging.Abstractions"
-        update-types: ["version-update:semver-major"]
       - dependency-name: "System.Text.Json"
-        update-types: ["version-update:semver-major"]
