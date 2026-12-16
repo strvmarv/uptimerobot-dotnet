@@ -1,15 +1,30 @@
-# To get started with Dependabot version updates, you'll need to specify which
-# package ecosystems to update and where the package manifests are located.
-# Please see the documentation for all configuration options:
-# https://docs.github.com/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
+# Dependabot version updates. Security updates are enabled on the repo and
+# ignore the schedule below.
+#
+# Commit prefixes drive release-please (conventional commits):
+#   src/  -> "fix(deps):"   shipped dependencies, triggers a patch release
+#   test/ -> "chore(deps):" test-only dependencies, no release
 
 version: 2
 updates:
-  - package-ecosystem: "nuget" # See documentation for possible values
-    directory: "/" # Location of package manifests
+  - package-ecosystem: "nuget"
+    directory: "/src"
     schedule:
-      interval: monthly
-    # Use a conventional-commit prefix so release-please picks up dependency
-    # updates and opens a release PR (plain "Bump ..." titles are ignored).
+      interval: weekly
+    groups:
+      src-dependencies:
+        patterns:
+          - "*"
     commit-message:
       prefix: "fix(deps)"
+
+  - package-ecosystem: "nuget"
+    directory: "/test/UptimeRobotDotNetTests"
+    schedule:
+      interval: weekly
+    groups:
+      test-dependencies:
+        patterns:
+          - "*"
+    commit-message:
+      prefix: "chore(deps)"
