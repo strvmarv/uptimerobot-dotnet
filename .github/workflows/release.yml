@@ -20,7 +20,7 @@ jobs:
     steps:
       # Pinned to a commit SHA because this step receives the release PAT.
       # Dependabot (github-actions ecosystem) proposes SHA bumps.
-      - uses: googleapis/release-please-action@668c1de704f17c706ec89857d41bc761a4835d9a # v5.0.2
+      - uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5.0.4
         id: release
         with:
           # PAT (not GITHUB_TOKEN) so the release PR it opens triggers CI
