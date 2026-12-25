@@ -29,6 +29,22 @@ jobs:
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
 
+      # GitHub merges the release PR once the required checks pass; the ruleset still applies.
+      # This uses the PAT because a merge made with GITHUB_TOKEN would not start this workflow
+      # again, and nothing would publish.
+      - name: Merge the release PR when its checks pass
+        if: steps.release.outputs.prs_created == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_PLEASE_TOKEN }}
+          GH_REPO: ${{ github.repository }} # this job has no checkout
+          RELEASE_PR: ${{ steps.release.outputs.pr }}
+        run: |
+          number=$(printf '%s' "$RELEASE_PR" | jq -r .number)
+          case "$number" in
+            ''|*[!0-9]*) echo "::error::release-please gave no pull request number."; exit 1 ;;
+          esac
+          gh pr merge "$number" --auto --squash
+
   publish:
     needs: release-please
     if: |
