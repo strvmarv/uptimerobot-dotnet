@@ -1,0 +1,26 @@
+name: PR title
+
+# The squash merge takes the pull request title as the commit subject, and release-please reads it:
+# a title it cannot parse would be left out of the changelog and the version bump.
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  pr-title:
+    name: PR title
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check the pull request title
+        env:
+          # Read through env so the title is never parsed as shell code.
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          re='^(feat|fix|perf|refactor|docs|test|build|ci|chore|revert|style)(\([a-z0-9][a-z0-9._/-]*\))?!?: [^[:space:]].*$'
+          if [[ ! "$PR_TITLE" =~ $re ]]; then
+            echo "::error::Pull request title must be 'type(scope)!: subject'. Types: feat fix perf refactor docs test build ci chore revert style."
+            exit 1
+          fi
