@@ -491,17 +491,19 @@ var result = await client.GetMonitorsAsync();
 
 ### 2. Write Clear Commit Messages
 
-This project uses [Conventional Commits](https://www.conventionalcommits.org/) and [release-please](https://github.com/googleapis/release-please) for automated releases. Your commit message prefixes directly control version bumps:
+This project uses [Conventional Commits](https://www.conventionalcommits.org/) and [release-please](https://github.com/googleapis/release-please) for automated releases. Pull requests are squash-merged and the **PR title** becomes the commit release-please reads, so the title's prefix controls the version bump. The `PR title` check requires `type(scope)!: subject`.
 
 | Prefix | Version Bump | Example |
 |--------|-------------|---------|
 | `feat:` | Minor (x.Y.0) | `feat: add support for account details API` |
 | `fix:` | Patch (x.y.Z) | `fix: correct pagination offset calculation` |
-| `feat!:` or `BREAKING CHANGE:` | Major (X.0.0) | `feat!: rename all properties to PascalCase` |
+| `feat!:` (any type with `!`) | Major (X.0.0) | `feat!: rename all properties to PascalCase` |
 | `docs:` | No release | `docs: update README with new examples` |
 | `test:` | No release | `test: add tests for status page API` |
 | `chore:` | No release | `chore: update CI workflow` |
 | `refactor:` | No release | `refactor: optimize BaseModel reflection caching` |
+
+Mark a breaking change with `!` in the title. The squash commit has no body, so a `BREAKING CHANGE:` footer is lost.
 
 ### 3. Update Documentation
 
@@ -529,13 +531,15 @@ This project uses [release-please](https://github.com/googleapis/release-please)
 
 **How it works:**
 
-1. Merge PRs to `main` using Conventional Commit messages (see above)
+1. Squash-merge PRs to `main` with Conventional Commit titles (see above)
 2. release-please automatically opens/updates a **Release PR** with:
    - Version bump in `src/UptimeRobotDotnet.csproj`
    - Updated `CHANGELOG.md` entries
-3. When a maintainer merges the Release PR:
+3. The Release PR merges itself once the required checks pass, with no maintainer step, major releases included. Then:
    - A Git tag and GitHub Release are created automatically
    - The `publish` job builds, tests, and pushes the NuGet package
+
+Merging a releasable PR therefore publishes to NuGet. A published version can be unlisted but not deleted.
 
 **Important:** Do not manually edit `PackageVersion` in the csproj or the changelog header — release-please manages both.
 
