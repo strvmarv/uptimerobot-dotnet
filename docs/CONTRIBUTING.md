@@ -498,6 +498,8 @@ This project uses [Conventional Commits](https://www.conventionalcommits.org/) a
 | `feat:` | Minor (x.Y.0) | `feat: add support for account details API` |
 | `fix:` | Patch (x.y.Z) | `fix: correct pagination offset calculation` |
 | `feat!:` (any type with `!`) | Major (X.0.0) | `feat!: rename all properties to PascalCase` |
+| `perf:` | Patch (x.y.Z) | `perf: cache reflection lookups` |
+| `revert:` | Patch (x.y.Z) | `revert: add support for account details API` |
 | `docs:` | No release | `docs: update README with new examples` |
 | `test:` | No release | `test: add tests for status page API` |
 | `chore:` | No release | `chore: update CI workflow` |

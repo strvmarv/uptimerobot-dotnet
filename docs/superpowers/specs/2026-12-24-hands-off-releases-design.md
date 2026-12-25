@@ -35,9 +35,9 @@ No separate tag workflow, tag-triggered publish, force-version input, attestatio
 | Merge commits, rebase merges | allowed | off (also in the `main` ruleset) |
 | Squash commit title / message | commit or PR title / commit list | PR title / blank |
 | `main` required checks | `build-and-test` | `build-and-test`, `PR title` |
-| Require branch up to date | on | off |
+| Require branch up to date | on | on (unchanged) |
 
-"Up to date" goes off because a commit that releases nothing (`ci:`, `chore:`) can leave the open release PR behind `main` without release-please updating it, and auto-merge would then wait forever. total-recall has it off too.
+"Up to date" stays on, so an armed release PR cannot merge while it is missing a commit, which would publish that commit under a version computed without it. `release-please-config.json` sets `always-update`, so the release PR is rewritten on every run, even for a `ci:` or `chore:` commit, and never stays behind. It also means a failed auto-merge step is retried by the next run. (Revised after branch review.)
 
 ## Consequences
 

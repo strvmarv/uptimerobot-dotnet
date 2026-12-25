@@ -85,5 +85,5 @@ Expected: `ok`
 - [ ] **Step 1: Push `ci/hands-off-releases` and open a PR** titled `ci: make releases hands-off`. Expected: `build-and-test` and `PR title` pass.
 - [ ] **Step 2: Squash-merge it** once the maintainer says so.
 - [ ] **Step 3: Set the repository merge settings**: `allow_merge_commit=false`, `allow_rebase_merge=false`, `squash_merge_commit_title=PR_TITLE`, `squash_merge_commit_message=BLANK`.
-- [ ] **Step 4: Update ruleset `main` (id 3188556)**: `allowed_merge_methods: ["squash"]`, required checks `build-and-test` and `PR title` (integration id 15368), `strict_required_status_checks_policy: false`. Keep every other rule and the bypass actors as they are.
+- [ ] **Step 4: Update ruleset `main` (id 3188556)**: `allowed_merge_methods: ["squash"]`, required checks `build-and-test` and `PR title` (integration id 15368), `strict_required_status_checks_policy: true` (unchanged; `release-please-config.json` sets `always-update`). Keep every other rule and the bypass actors as they are.
 - [ ] **Step 5: Read both back** and compare with the spec's settings table. Auto-merge itself is proven only by the next release.
